@@ -2,7 +2,7 @@
 'use strict';
 const DATA_URL='./data/site-data.json';
 const sections=[['work','Work'],['all','Selected'],['fashion','Fashion'],['brands','Brands'],['event','Events'],['art','Art'],['film','Film'],['backstage','Backstage'],['about','About']];
-let data=[],aboutPhotos=[],active='all',activeAlbum=null,videoObserver=null,brandObserver=null;
+let data=[],aboutPhotos=[],active=new URLSearchParams(window.location.search).get('section')==='work'?'work':'all',activeAlbum=null,videoObserver=null,brandObserver=null;
 const nav=document.getElementById('nav'),content=document.getElementById('content');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const title=s=>String(s||'Project').replace(/^@/,'').replace(/\s\/\s.*$/,'').replaceAll('_',' ');
