@@ -1,8 +1,9 @@
 (() => {
 'use strict';
+if(new URLSearchParams(window.location.search).get('section')==='work'){window.location.replace('/work/');return;}
 const DATA_URL='./data/site-data.json';
 const sections=[['work','Work'],['all','Selected'],['fashion','Fashion'],['brands','Brands'],['event','Events'],['art','Art'],['film','Film'],['backstage','Backstage'],['about','About']];
-let data=[],aboutPhotos=[],active=new URLSearchParams(window.location.search).get('section')==='work'?'work':'all',activeAlbum=null,videoObserver=null,brandObserver=null;
+let data=[],aboutPhotos=[],active='all',activeAlbum=null,videoObserver=null,brandObserver=null;
 const nav=document.getElementById('nav'),content=document.getElementById('content');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const title=s=>String(s||'Project').replace(/^@/,'').replace(/\s\/\s.*$/,'').replaceAll('_',' ');
@@ -10,7 +11,7 @@ const has=(x,c)=>(x.categories||[x.category]).includes(c);
 const src=x=>'./'+String(x.path||'').split('/').map(encodeURIComponent).join('/');
 const isVideo=x=>x.type==='video'||/\.(mp4|webm|mov)(\?|$)/i.test(x.path||'');
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function navRender(){nav.innerHTML=sections.map(([id,label])=>'<button type="button" data-section="'+id+'" class="'+(active===id?'active':'')+'">'+label+'</button>').join('');nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.section;activeAlbum=null;render()}))}
+function navRender(){nav.innerHTML=sections.map(([id,label])=>'<button type="button" data-section="'+id+'" class="'+(active===id?'active':'')+'">'+label+'</button>').join('');nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.section==='work'){window.location.href='/work/';return}active=b.dataset.section;activeAlbum=null;render()}))}
 function videoMarkup(x,cover=false){return '<div class="video-frame'+(cover?' brand-video':'')+'" role="button" tabindex="0" aria-label="Play or pause video"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" data-src="'+esc(src(x))+'"></video></div>'}
 function card(x,opts={}){const video=isVideo(x);const media=video?videoMarkup(x):'<div class="work-media"><img src="'+esc(src(x))+'" alt="" loading="lazy" decoding="async"></div>';const caption=opts.noCaption?'':'<figcaption><span>'+esc(title(x.album||x.category))+'</span><span>'+(video?'Motion':'Image')+'</span></figcaption>';return '<figure class="work '+(video?'is-paused':'')+'">'+media+caption+'</figure>'}
 function attachVideo(frame){const v=frame.querySelector('video');if(frame.dataset.bound)return;frame.dataset.bound='1';const toggle=()=>{if(!v.src){v.src=v.dataset.src;v.load()}if(v.paused){v.play().then(()=>frame.classList.remove('is-paused')).catch(()=>{});}else{v.pause();frame.classList.add('is-paused')}};frame.addEventListener('click',toggle);frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});v.addEventListener('contextmenu',e=>e.preventDefault());v.addEventListener('dblclick',e=>e.preventDefault())}
