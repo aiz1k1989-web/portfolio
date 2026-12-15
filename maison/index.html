@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#0b0b0a">
   <meta name="description" content="Maison, Bangkok — a hospitality film about the shift from the city's restless energy to the quiet inside a five-star hotel.">
   <meta property="og:title" content="Maison — From Bangkok Noise to Quiet">
   <meta property="og:description" content="A hospitality story, filmed over a two-to-three-night stay in Bangkok.">
@@ -11,29 +11,31 @@
   <meta property="og:url" content="https://yokikori.online/maison/">
   <title>Maison — From Bangkok Noise to Quiet | Korlan</title>
   <style>
-    :root{color-scheme:dark;--bg:#080808;--line:#292929;--muted:#a3a39f;--white:#f1f1ec;--soft:#c9c9c4;--max:1320px}
+    :root{color-scheme:dark;--bg:#0b0b0a;--line:#292825;--muted:#8c8982;--white:#eeeae3;--soft:#c5c1b9;--accent:#c7c0b2;--max:1680px}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
     a{color:inherit;text-decoration:none}
-    a:hover{color:#d5d5cf}
+    a:hover{color:var(--accent)}
     img,video{display:block;max-width:100%}
-    .shell{width:min(calc(100% - 48px),var(--max));margin:0 auto}
-    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:24px}
+    .shell{width:min(1680px,calc(100% - 64px));margin:0 auto}
+    .topbar{min-height:92px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:24px;padding:22px 0}
     .wordmark,.nav,.eyebrow,.section-index,.meta-label,.hero-note,.action,.film-count,.gallery-caption,.contact-link,footer{font-size:10px;letter-spacing:.13em;text-transform:uppercase}
-    .wordmark{letter-spacing:.14em}
-    .nav{display:flex;gap:24px;color:var(--muted)}
+    .wordmark{font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.06em;text-transform:none}
+    .nav{display:flex;gap:7px;color:var(--muted)}
+    .nav a{display:inline-flex;align-items:center;padding:9px 15px;border:1px solid var(--line);border-radius:30px;font-size:11px;letter-spacing:.04em;transition:color .2s,border-color .2s,background .2s}
+    .nav a:hover{color:var(--white);border-color:#77736a;background:#171715}
     .hero{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;align-items:end;padding:clamp(76px,11vw,140px) 0 82px;border-bottom:1px solid var(--line)}
     .eyebrow,.section-index,.meta-label,.hero-note,.film-count,.gallery-caption{color:var(--muted)}
-    h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+    h1,h2,h3{font-family:inherit;font-weight:400}
     h1{max-width:930px;margin:22px 0 24px;font-size:clamp(58px,8.4vw,112px);letter-spacing:-.07em;line-height:.91}
-    h1 em,h2 em{color:#aaa;font-weight:400}
+    h1 em,h2 em{color:var(--accent);font-weight:400}
     .lead{max-width:760px;margin:0;color:var(--soft);font-size:clamp(16px,1.7vw,20px);line-height:1.8}
     .hero-note{align-self:end;border-top:1px solid var(--line);padding-top:13px;line-height:2}
     .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
-    .action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #686868;transition:background .2s,color .2s,border-color .2s}
+    .action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #77736a;transition:background .2s,color .2s,border-color .2s}
     .action.primary{background:var(--white);color:#080808;border-color:var(--white)}
-    .action:hover{background:#d4d4ce;color:#080808;border-color:#d4d4ce}
+    .action:hover{background:#171715;color:var(--white);border-color:#aaa69d}
     .section{padding:82px 0;border-bottom:1px solid var(--line)}
     .section-head{display:grid;grid-template-columns:170px minmax(0,1fr);gap:30px;align-items:start;margin-bottom:36px}
     .section-index{padding-top:8px}
@@ -47,33 +49,45 @@
     .film-list{display:grid;gap:56px}
     .film-card{min-width:0}
     .film-card--portrait{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1fr);gap:clamp(32px,8vw,112px);align-items:center}
-    .video-frame{overflow:hidden;background:#141414}
-    .video-frame video{width:100%;height:100%;object-fit:contain;background:#141414}
+    .video-frame{overflow:hidden;background:#141412}
+    .video-frame video{width:100%;height:100%;object-fit:contain;background:#141412}
     .video-frame--portrait{width:min(100%,360px);aspect-ratio:9/16;margin:0 auto}
     .video-frame--landscape{aspect-ratio:16/9}
     .film-info{display:flex;flex-direction:column;gap:8px}
     .film-info h3{margin:2px 0 3px;font-size:clamp(26px,3vw,38px);letter-spacing:-.035em}
     .film-info p{max-width:520px;margin:0;color:var(--muted);font-size:13px;line-height:1.85}
     .film-card--wide .film-info{padding-top:14px}
+    .immersive-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(200px,.65fr);gap:clamp(36px,8vw,112px);align-items:center}
+    .immersive-copy .section-index{margin-bottom:10px}
+    .immersive-copy h2{max-width:720px}
+    .immersive-copy .section-description{max-width:700px}
+    .room-graphic{width:100%;max-width:360px;justify-self:center}
+    .room-graphic svg{display:block;width:100%;height:auto;overflow:visible}
+    .room-drawing{transform-box:fill-box;transform-origin:center;animation:room-float 7s ease-in-out 2.2s infinite}
+    .room-line{fill:none;stroke:var(--white);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:room-draw 2.2s ease-out forwards}
+    .room-line--depth{animation-delay:.3s}
+    .room-line--detail{animation-delay:.7s}
+    @keyframes room-draw{to{stroke-dashoffset:0}}
+    @keyframes room-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
     .gallery{columns:3 250px;column-gap:14px}
-    .gallery figure{break-inside:avoid;margin:0 0 14px;background:#111}
+    .gallery figure{break-inside:avoid;margin:0 0 14px;background:#171715}
     .gallery img{width:100%;height:auto;filter:grayscale(1)}
     .gallery-caption{padding:10px 12px}
     .contact{display:flex;justify-content:space-between;align-items:end;gap:40px;padding:90px 0 56px}
     .contact h2{max-width:760px;margin-top:14px}
     .contact p{max-width:660px;margin:16px 0 0;color:var(--muted);font-size:13px;line-height:1.9}
-    .contact-link{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 18px;border:1px solid #777;white-space:nowrap}
+    .contact-link{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 18px;border:1px solid #77736a;white-space:nowrap}
     .contact-link:hover{background:var(--white);color:#080808}
     footer{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);color:var(--muted)}
-    @media(max-width:760px){.shell{width:min(calc(100% - 32px),var(--max))}.topbar{height:64px}.nav{gap:14px;font-size:9px}.hero{grid-template-columns:1fr;gap:28px;padding:68px 0 60px}.hero-note{max-width:420px}.section{padding:62px 0}.section-head{grid-template-columns:1fr;gap:8px}.approach-grid{grid-template-columns:1fr;gap:0}.film-card--portrait{grid-template-columns:minmax(150px,.8fr) minmax(0,1fr);gap:28px}.contact{flex-direction:column;align-items:flex-start;padding:64px 0 44px}}
-    @media(max-width:520px){.nav{gap:10px}.hero{padding-top:62px}.hero h1{font-size:clamp(54px,16vw,78px)}.hero-actions{gap:8px}.action{padding:0 12px;font-size:9px}.film-card--portrait{grid-template-columns:1fr;gap:20px}.video-frame--portrait{width:min(76%,340px)}.gallery{columns:2 140px;column-gap:10px}.gallery figure{margin-bottom:10px}footer{align-items:flex-start;flex-direction:column;justify-content:center;padding:17px 0}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+    @media(max-width:760px){.shell{width:min(calc(100% - 28px),var(--max))}.topbar{min-height:64px;padding:14px 0}.nav{gap:5px;font-size:9px}.nav a{padding:8px 11px;font-size:10px}.hero{grid-template-columns:1fr;gap:28px;padding:68px 0 60px}.hero-note{max-width:420px}.section{padding:62px 0}.section-head{grid-template-columns:1fr;gap:8px}.approach-grid{grid-template-columns:1fr;gap:0}.film-card--portrait{grid-template-columns:minmax(150px,.8fr) minmax(0,1fr);gap:28px}.immersive-layout{grid-template-columns:1fr;gap:30px}.room-graphic{max-width:280px}.contact{flex-direction:column;align-items:flex-start;padding:64px 0 44px}}
+    @media(max-width:520px){.nav{gap:4px}.hero{padding-top:62px}.hero h1{font-size:clamp(54px,16vw,78px)}.hero-actions{gap:8px}.action{padding:0 12px;font-size:9px}.film-card--portrait{grid-template-columns:1fr;gap:20px}.video-frame--portrait{width:min(76%,340px)}.gallery{columns:2 140px;column-gap:10px}.gallery figure{margin-bottom:10px}footer{align-items:flex-start;flex-direction:column;justify-content:center;padding:17px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}.room-drawing,.room-line{animation:none!important}.room-line{stroke-dashoffset:0}}
   </style>
 </head>
 <body>
   <div class="shell">
     <header class="topbar">
-      <a class="wordmark" href="/">KORLAN</a>
+      <a class="wordmark" href="/">Korlan</a>
       <nav class="nav" aria-label="Project navigation"><a href="/work/">Work</a><a href="/">Portfolio</a></nav>
     </header>
     <main>
@@ -103,12 +117,31 @@
             <div class="video-frame video-frame--landscape"><video controls preload="metadata" playsinline aria-label="Maison hotel film"><source src="media/maison-bangkok-film-02.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
             <div class="film-info"><span class="film-count">Maison / Bangkok</span><h3>From the rush to the room.</h3><p>Filmed during a two-to-three-night stay, this is the view of Maison through sound, movement and small details: the city outside, the feeling of a place to pause inside.</p></div>
           </article>
+          <article class="film-card film-card--portrait">
+            <div class="video-frame video-frame--portrait"><video controls preload="metadata" playsinline aria-label="Maison vertical hotel film, 9:16"><source src="media/maison-vertical.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="film-info"><span class="film-count">Maison / Bangkok / 9:16</span><h3>A closer look at the quiet.</h3><p>A vertical cut for mobile and social viewing, keeping the shift from Bangkok’s restless energy to Maison’s calm in a frame made to hold every detail.</p></div>
+          </article>
         </div>
       </section>
 
       <section class="contact" id="contact">
-        <div><div class="eyebrow">For hotels / Available worldwide</div><h2>Make your place<br><em>feel like somewhere.</em></h2><p>If you’re a hotel looking for a thoughtful film or stills story, send a DM with your property, preferred dates and the feeling you want guests to remember. We’ll shape a clear, considered concept together.</p></div>
+        <div><div class="eyebrow">For hotels / Available worldwide</div><h2>Make your place<br><em>feel like somewhere.</em></h2><p>If you’re looking for a thoughtful film, stills story or immersive 3D room tour, send a DM with your property, timeline and the experience you want guests to remember. For a commissioned 3D pilot, we’ll agree on scope and budget first, then shape a workflow around your space.</p></div>
         <a class="contact-link" href="https://www.instagram.com/kkkorlan/" target="_blank" rel="noopener noreferrer">DM to start a conversation ↗</a>
+      </section>
+
+      <section class="section" aria-labelledby="immersive-title">
+        <div class="immersive-layout">
+          <div class="immersive-copy"><div class="section-index">03 / A new format</div><h2 id="immersive-title">Let guests step<br><em>inside the story.</em></h2><p class="section-description">For hotels ready to explore a more immersive way to present their spaces, I’m open to commissioned pilot projects: AI-assisted 3D room tours created with Gaussian Splatting. We’ll shape and test a workflow around your property, then build a polished experience with a clear scope and budget.</p><div class="hero-actions"><a class="action primary" href="https://www.instagram.com/kkkorlan/" target="_blank" rel="noopener noreferrer">Discuss a 3D tour ↗</a></div></div>
+          <div class="room-graphic" aria-hidden="true">
+            <svg viewBox="0 0 330 260" role="presentation">
+              <g class="room-drawing">
+                <path class="room-line" pathLength="1" d="M55 210V90L125 45H275V165L205 210H55Z"/>
+                <path class="room-line room-line--depth" pathLength="1" d="M55 210L125 165H275M125 165V45M205 210L275 165"/>
+                <path class="room-line room-line--detail" pathLength="1" d="M157 74H218V126H157ZM187 74V126M157 100H218"/>
+              </g>
+            </svg>
+          </div>
+        </div>
       </section>
     </main>
     <footer><span>Korlan / Photography &amp; film</span><a href="/work/">Back to selected work</a><span>Bangkok, Thailand / Available worldwide</span></footer>
