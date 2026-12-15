@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Maison, Bangkok — a hospitality film about the shift from the city's restless energy to the quiet inside a five-star hotel.">
+  <meta property="og:title" content="Maison — From Bangkok Noise to Quiet">
+  <meta property="og:description" content="A hospitality story, filmed over a two-to-three-night stay in Bangkok.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yokikori.online/maison/">
+  <title>Maison — From Bangkok Noise to Quiet | Korlan</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080808;--line:#292929;--muted:#a3a39f;--white:#f1f1ec;--soft:#c9c9c4;--max:1320px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    a:hover{color:#d5d5cf}
+    img,video{display:block;max-width:100%}
+    .shell{width:min(calc(100% - 48px),var(--max));margin:0 auto}
+    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:24px}
+    .wordmark,.nav,.eyebrow,.section-index,.meta-label,.hero-note,.action,.film-count,.gallery-caption,.contact-link,footer{font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+    .wordmark{letter-spacing:.14em}
+    .nav{display:flex;gap:24px;color:var(--muted)}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;align-items:end;padding:clamp(76px,11vw,140px) 0 82px;border-bottom:1px solid var(--line)}
+    .eyebrow,.section-index,.meta-label,.hero-note,.film-count,.gallery-caption{color:var(--muted)}
+    h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+    h1{max-width:930px;margin:22px 0 24px;font-size:clamp(58px,8.4vw,112px);letter-spacing:-.07em;line-height:.91}
+    h1 em,h2 em{color:#aaa;font-weight:400}
+    .lead{max-width:760px;margin:0;color:var(--soft);font-size:clamp(16px,1.7vw,20px);line-height:1.8}
+    .hero-note{align-self:end;border-top:1px solid var(--line);padding-top:13px;line-height:2}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
+    .action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #686868;transition:background .2s,color .2s,border-color .2s}
+    .action.primary{background:var(--white);color:#080808;border-color:var(--white)}
+    .action:hover{background:#d4d4ce;color:#080808;border-color:#d4d4ce}
+    .section{padding:82px 0;border-bottom:1px solid var(--line)}
+    .section-head{display:grid;grid-template-columns:170px minmax(0,1fr);gap:30px;align-items:start;margin-bottom:36px}
+    .section-index{padding-top:8px}
+    h2{margin:0;font-size:clamp(36px,5vw,62px);letter-spacing:-.045em;line-height:1.06}
+    .section-description{max-width:740px;margin:14px 0 0;color:var(--muted);font-size:13px;line-height:1.9}
+    .approach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--line)}
+    .approach{padding:20px 0;border-bottom:1px solid var(--line)}
+    .approach span{color:var(--muted);font-size:10px;letter-spacing:.12em}
+    .approach h3{margin:20px 0 8px;font-size:24px;letter-spacing:-.025em}
+    .approach p{margin:0;color:var(--muted);font-size:12px;line-height:1.85}
+    .film-list{display:grid;gap:56px}
+    .film-card{min-width:0}
+    .film-card--portrait{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1fr);gap:clamp(32px,8vw,112px);align-items:center}
+    .video-frame{overflow:hidden;background:#141414}
+    .video-frame video{width:100%;height:100%;object-fit:contain;background:#141414}
+    .video-frame--portrait{width:min(100%,360px);aspect-ratio:9/16;margin:0 auto}
+    .video-frame--landscape{aspect-ratio:16/9}
+    .film-info{display:flex;flex-direction:column;gap:8px}
+    .film-info h3{margin:2px 0 3px;font-size:clamp(26px,3vw,38px);letter-spacing:-.035em}
+    .film-info p{max-width:520px;margin:0;color:var(--muted);font-size:13px;line-height:1.85}
+    .film-card--wide .film-info{padding-top:14px}
+    .gallery{columns:3 250px;column-gap:14px}
+    .gallery figure{break-inside:avoid;margin:0 0 14px;background:#111}
+    .gallery img{width:100%;height:auto;filter:grayscale(1)}
+    .gallery-caption{padding:10px 12px}
+    .contact{display:flex;justify-content:space-between;align-items:end;gap:40px;padding:90px 0 56px}
+    .contact h2{max-width:760px;margin-top:14px}
+    .contact p{max-width:660px;margin:16px 0 0;color:var(--muted);font-size:13px;line-height:1.9}
+    .contact-link{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 18px;border:1px solid #777;white-space:nowrap}
+    .contact-link:hover{background:var(--white);color:#080808}
+    footer{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);color:var(--muted)}
+    @media(max-width:760px){.shell{width:min(calc(100% - 32px),var(--max))}.topbar{height:64px}.nav{gap:14px;font-size:9px}.hero{grid-template-columns:1fr;gap:28px;padding:68px 0 60px}.hero-note{max-width:420px}.section{padding:62px 0}.section-head{grid-template-columns:1fr;gap:8px}.approach-grid{grid-template-columns:1fr;gap:0}.film-card--portrait{grid-template-columns:minmax(150px,.8fr) minmax(0,1fr);gap:28px}.contact{flex-direction:column;align-items:flex-start;padding:64px 0 44px}}
+    @media(max-width:520px){.nav{gap:10px}.hero{padding-top:62px}.hero h1{font-size:clamp(54px,16vw,78px)}.hero-actions{gap:8px}.action{padding:0 12px;font-size:9px}.film-card--portrait{grid-template-columns:1fr;gap:20px}.video-frame--portrait{width:min(76%,340px)}.gallery{columns:2 140px;column-gap:10px}.gallery figure{margin-bottom:10px}footer{align-items:flex-start;flex-direction:column;justify-content:center;padding:17px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="/">KORLAN</a>
+      <nav class="nav" aria-label="Project navigation"><a href="/work/">Work</a><a href="/">Portfolio</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Hospitality / Bangkok, Thailand / Five-star hotel</div>
+          <h1>Maison<br><em>From Bangkok Noise to Quiet.</em></h1>
+          <p class="lead">Bangkok moves at full volume. Step inside Maison and the pace changes: light softens, details come forward, and the city gives way to stillness. Filmed over a two-to-three-night stay, this is a portrait of that transition — and of a hotel that makes room to pause.</p>
+          <div class="hero-actions"><a class="action primary" href="#films">Watch the films</a><a class="action" href="https://www.instagram.com/kkkorlan/" target="_blank" rel="noopener noreferrer">Plan a hotel story ↗</a></div>
+        </div>
+        <aside class="hero-note">Maison / Bangkok<br>Hospitality film &amp; stills<br>Filmed over 2–3 nights<br>Atmosphere / detail / place</aside>
+      </section>
+
+      <section class="section" aria-labelledby="approach-title">
+        <div class="section-head"><div class="section-index">01 / The collaboration</div><div><h2 id="approach-title">A stay, shaped into<br><em>a story worth feeling.</em></h2><p class="section-description">The best hotel films don't just show a room; they help someone imagine being there. We build each collaboration around the character of the property — its pace, its rituals, its people, and the feeling guests take with them.</p></div></div>
+        <div class="approach-grid">
+          <article class="approach"><span>01 / Before arrival</span><h3>Find the point of view</h3><p>We align on the audience, mood and moments that make the property distinct, then shape a simple visual direction around what guests should feel.</p></article>
+          <article class="approach"><span>02 / On property</span><h3>Work with the rhythm</h3><p>Across a focused two-to-three-night stay, filming follows the natural flow of the hotel. A light footprint keeps the experience, the team and the space at ease.</p></article>
+          <article class="approach"><span>03 / After the stay</span><h3>Make the story travel</h3><p>A considered hero film and a set of adaptable short edits can give the hotel a consistent voice across its website, booking pages and social channels.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="films" aria-labelledby="films-title">
+        <div class="section-head"><div class="section-index">02 / Moving image</div><div><h2 id="films-title">Two ways into<br><em>the Maison story.</em></h2><p class="section-description">A vertical cut that carries the contrast into the feed, alongside a wider film made to settle into the slower details.</p></div></div>
+        <div class="film-list">
+          <article class="film-card film-card--portrait">
+            <div class="video-frame video-frame--portrait"><video controls preload="metadata" playsinline poster="media/maison-bangkok-noise.jpg" aria-label="Maison, from Bangkok noise to quiet — vertical film"><source src="media/maison-bangkok-film-01.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="film-info"><span class="film-count">Film 01 / Vertical cut</span><h3>From the rush<br>to the room.</h3><p>The city arrives in fragments; Maison gives the eye — and the day — somewhere to rest. A short-form edit for social, with the same shift in pace at its heart.</p></div>
+          </article>
+          <article class="film-card film-card--wide">
+            <div class="video-frame video-frame--landscape"><video controls preload="metadata" playsinline poster="media/maison-city-window.jpg" aria-label="Maison hotel film — landscape edit"><source src="media/maison-bangkok-film-02.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="film-info"><span class="film-count">Film 02 / Landscape edit</span><h3>The quieter side of Bangkok.</h3><p>A slower look at the small transitions, textures and moments that turn a hotel stay into its own kind of escape.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="stills-title">
+        <div class="section-head"><div class="section-index">03 / Film photographs</div><div><h2 id="stills-title">A little more<br><em>room to breathe.</em></h2><p class="section-description">Black-and-white film frames from the city and the stay — a quieter companion to the moving image.</p></div></div>
+        <div class="gallery">
+          <figure><img src="media/maison-bangkok-noise.jpg" alt="Bangkok street life in black and white, full of movement" loading="lazy" decoding="async"><figcaption class="gallery-caption">Outside / Bangkok in motion</figcaption></figure>
+          <figure><img src="media/maison-city-window.jpg" alt="A quiet view of Bangkok buildings framed by a hotel room window" loading="lazy" decoding="async"><figcaption class="gallery-caption">A room with a city view</figcaption></figure>
+          <figure><img src="media/maison-hotel-dining.jpg" alt="Dining room and hotel team, photographed on black-and-white film" loading="lazy" decoding="async"><figcaption class="gallery-caption">The details of a stay</figcaption></figure>
+          <figure><img src="media/maison-hotel-architecture.jpg" alt="Hotel architecture and garden, photographed on black-and-white film" loading="lazy" decoding="async"><figcaption class="gallery-caption">A slower rhythm inside</figcaption></figure>
+          <figure><img src="media/maison-city-street.jpg" alt="A busy Bangkok street scene captured on film" loading="lazy" decoding="async"><figcaption class="gallery-caption">The city, just beyond</figcaption></figure>
+          <figure><img src="media/maison-hotel-interior.jpg" alt="An intimate interior moment from the Maison stay" loading="lazy" decoding="async"><figcaption class="gallery-caption">Time to pause</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div><div class="eyebrow">For hotels / Available worldwide</div><h2>Make your place<br><em>feel like somewhere.</em></h2><p>If you’re a hotel looking for a thoughtful film or stills story, send a DM with your property, preferred dates and the feeling you want guests to remember. We’ll shape a clear, considered concept together.</p></div>
+        <a class="contact-link" href="https://www.instagram.com/kkkorlan/" target="_blank" rel="noopener noreferrer">DM to start a conversation ↗</a>
+      </section>
+    </main>
+    <footer><span>Korlan / Photography &amp; film</span><a href="/work/">Back to selected work</a><span>Bangkok, Thailand / Available worldwide</span></footer>
+  </div>
+</body>
+</html>

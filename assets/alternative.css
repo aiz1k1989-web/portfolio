@@ -7,6 +7,9 @@ header{padding:34px 0 22px;border-bottom:1px solid var(--line);position:relative
 .nav{display:flex;gap:7px;flex-wrap:wrap}
 .nav button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 15px;border-radius:30px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .nav button:hover,.nav button.active{color:var(--fg);border-color:#77736a;background:#171715}
+.latest-work{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding:12px 15px;border:1px solid var(--line);color:var(--fg);font-size:10px;letter-spacing:.1em;text-transform:uppercase;transition:border-color .2s,background .2s}
+.latest-work span:first-child{color:var(--accent)}
+.latest-work:hover{border-color:#77736a;background:#171715}
 main{padding:26px 0 90px}.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .section-head h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin:0}
 .section-head span{font-size:11px;color:var(--muted)}
@@ -39,7 +42,7 @@ main{padding:26px 0 90px}.section-head{display:flex;justify-content:space-betwee
 footer{border-top:1px solid var(--line);padding:22px 0 34px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 .empty{padding:60px 0;color:var(--muted);font-size:13px}
 @media(max-width:900px){.brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.masonry{columns:2 240px}.about-layout{grid-template-columns:1fr;gap:40px}.about-text{position:static}}
-@media(max-width:600px){.shell{width:calc(100% - 28px)}header{padding-top:20px}.wordmark{margin:50px 0 25px;font-size:clamp(58px,18vw,94px)}.nav{gap:5px}.nav button{padding:8px 11px;font-size:10px}main{padding-top:18px}.masonry{columns:2 130px;column-gap:10px}.work{margin-bottom:14px}.work figcaption{font-size:8px;letter-spacing:.04em}.brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}.brand-info{font-size:9px}.about-layout{display:block;margin:38px 0}.about-photo-grid{max-width:100%;margin-bottom:44px}.about-layout h2{margin-bottom:20px}.instagram-feed{gap:32px}.feed-post{padding-bottom:22px}footer{gap:12px;flex-direction:column}}
+@media(max-width:600px){.shell{width:calc(100% - 28px)}header{padding-top:20px}.wordmark{margin:50px 0 25px;font-size:clamp(58px,18vw,94px)}.nav{gap:5px}.nav button{padding:8px 11px;font-size:10px}.latest-work{align-items:flex-start;flex-direction:column;gap:5px}main{padding-top:18px}.masonry{columns:2 130px;column-gap:10px}.work{margin-bottom:14px}.work figcaption{font-size:8px;letter-spacing:.04em}.brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}.brand-info{font-size:9px}.about-layout{display:block;margin:38px 0}.about-photo-grid{max-width:100%;margin-bottom:44px}.about-layout h2{margin-bottom:20px}.instagram-feed{gap:32px}.feed-post{padding-bottom:22px}footer{gap:12px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 /* WORK landing section */
 .work-hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:end;padding:clamp(64px,10vw,132px) 0 82px;border-bottom:1px solid var(--line)}
