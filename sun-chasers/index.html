@@ -56,12 +56,15 @@
     .story-statement{font-size:clamp(24px,3.4vw,44px);line-height:1.2;letter-spacing:-.045em;max-width:680px}
     .story-copy{max-width:490px;color:var(--muted);font-size:13px;line-height:1.95}
     .story-copy p{margin:0 0 18px}
-    .route-line{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;margin-top:54px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .route-place:last-child{text-align:right}
-    .route-place strong{display:block;font-size:clamp(17px,2vw,25px);font-weight:400}
-    .route-place span{font-size:9px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-    .route-mid{width:clamp(80px,22vw,330px);height:1px;background:linear-gradient(90deg,var(--acid),#55584b)}
-    .route-mid:after{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--acid);margin:-3px 0 0 auto;box-shadow:0 0 18px #d4f35a88}
+    .route-map{margin-top:54px;padding:26px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .route-map-label{display:flex;justify-content:space-between;gap:16px;margin-bottom:30px;color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+    .route-stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+    .route-stops:before{content:"";position:absolute;left:8px;right:8px;top:7px;height:1px;background:linear-gradient(90deg,var(--acid),#55584b)}
+    .route-stop{position:relative;padding:25px 12px 0 0;min-width:0}
+    .route-stop:before{content:"";position:absolute;top:2px;left:0;width:11px;height:11px;border-radius:50%;background:var(--acid);box-shadow:0 0 16px #d4f35a66}
+    .route-stop strong{display:block;font-size:clamp(13px,1.5vw,19px);font-weight:400;white-space:nowrap}
+    .route-stop span{display:block;margin-top:5px;color:var(--muted);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+    .route-note{margin:24px 0 0;color:var(--muted);font-size:10px;letter-spacing:.08em}
     .visual-world{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
     .visual-world article{padding:22px 24px 8px 0;border-right:1px solid var(--line)}
     .visual-world article:not(:first-child){padding-left:24px}
@@ -137,9 +140,16 @@
       .section-head{margin-bottom:30px}
       h2{font-size:clamp(42px,12vw,62px)}
       .intro{font-size:13px}
-      .route-line{gap:10px;margin-top:38px}
-      .route-place strong{font-size:16px}
-      .route-place span{font-size:8px}
+      .route-map{margin-top:38px}
+      .route-map-label{font-size:8px;margin-bottom:24px}
+      .route-stops{grid-template-columns:1fr;gap:0;padding-left:5px}
+      .route-stops:before{left:10px;right:auto;top:8px;bottom:8px;width:1px;height:auto}
+      .route-stop{padding:0 0 24px 28px}
+      .route-stop:last-child{padding-bottom:0}
+      .route-stop:before{top:4px;left:0;width:9px;height:9px}
+      .route-stop strong{font-size:17px}
+      .route-stop span{font-size:8px}
+      .route-note{font-size:9px;line-height:1.7}
       .creators{gap:10px}
       .creator-meta{align-items:flex-start;flex-direction:column;gap:3px}
       .creator-name{font-size:21px}
@@ -199,10 +209,16 @@
           <div class="story-statement">We want to document the feeling of moving through a place, not simply arriving at it.</div>
           <div class="story-copy"><p>The project follows a journey from Da Nang towards Bali, with the camera close to the experience: changing light, unfamiliar streets, roadside conversations, places to rest and the small rituals of travelling together.</p><p>Each chapter will become a cinematic short film supported by still photography. A connected series with a consistent visual language, shaped by the reality of the road.</p></div>
         </div>
-        <div class="route-line" aria-label="Route from Da Nang to Bali">
-          <div class="route-place"><strong>Da Nang</strong><span>Vietnam / Starting point</span></div>
-          <div class="route-mid" aria-hidden="true"></div>
-          <div class="route-place"><strong>Bali</strong><span>Indonesia / Destination</span></div>
+        <div class="route-map" aria-label="Approximate route from Da Nang to Bali via Cambodia, Thailand and Malaysia">
+          <div class="route-map-label"><span>Approximate route</span><span>Da Nang to Bali</span></div>
+          <div class="route-stops">
+            <div class="route-stop"><strong>Da Nang</strong><span>Vietnam</span></div>
+            <div class="route-stop"><strong>Cambodia</strong><span>Country crossing</span></div>
+            <div class="route-stop"><strong>Thailand</strong><span>Country crossing</span></div>
+            <div class="route-stop"><strong>Malaysia</strong><span>Country crossing</span></div>
+            <div class="route-stop"><strong>Bali</strong><span>Indonesia</span></div>
+          </div>
+          <p class="route-note">Indicative sequence only. The exact route and stops may change during the journey.</p>
         </div>
       </section>
 
