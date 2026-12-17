@@ -36,9 +36,7 @@ cards.forEach(el=>io.observe(el));
 }
 function renderAll(){const items=pickShowcase(20);content.innerHTML=sectionHead('Selected work',items.length)+'<div class="masonry home-showcase">'+items.map(x=>card(x)).join('')+'</div>';startVideos();revealCards()}
 function renderWork(){
-const selected=data.filter(x=>x.featuredAll&&!isVideo(x)).sort((a,b)=>(a.allOrder??999)-(b.allOrder??999)).slice(0,8);
-const fallback=data.filter(x=>(has(x,'fashion')||has(x,'brands'))&&!isVideo(x)).slice(0,8);
-const images=selected.length?selected:fallback;
+const images=pickShowcase(20);
 const seen=new Set();
 const motion=data.filter(x=>isVideo(x)&&(has(x,'brands')||has(x,'film'))).filter(x=>{const key=x.album||x.path;if(seen.has(key))return false;seen.add(key);return true}).slice(0,4);
 content.innerHTML=
@@ -48,7 +46,7 @@ content.innerHTML=
 '<section class="work-block"><div class="work-block-head"><span>03 / What we do</span><span>From first idea to final frame</span></div><div class="work-disciplines"><article><span>01</span><h3>Photography</h3><p>Campaigns, portraits, fashion and spaces.</p></article><article><span>02</span><h3>Film &amp; editing</h3><p>Short films and moving images with a strong visual rhythm.</p></article><article><span>03</span><h3>Visual direction</h3><p>References, concepts, storyboards and the look of the final piece.</p></article><article><span>04</span><h3>On-set collaboration</h3><p>Working with brands, teams and people to get the frame right.</p></article></div><div class="visualizer-credit"><span>Visual direction &amp; concept</span><strong>Aizat / Visualizer</strong></div></section>'+
 '<section class="work-contact"><div><span class="work-kicker">Have a project in mind?</span><h2>Let’s make<br><em>something meaningful.</em></h2></div><a href="https://www.instagram.com/kkkorlan/" target="_blank" rel="noopener noreferrer">Get in touch ↗</a></section>';
 content.querySelectorAll('[data-work-target]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.workTarget;activeAlbum=null;render()}));
-startVideos();
+startVideos();revealCards();
 }
 function renderFashion(){const items=shuffle(data.filter(x=>has(x,'fashion')));content.innerHTML=sectionHead('Fashion',items.length)+'<div class="masonry fashion-grid">'+items.map(x=>card(x,{noCaption:true})).join('')+'</div>';startVideos()}
 function renderCategory(cat,label){let items=data.filter(x=>has(x,cat));if(cat==='backstage')items=items.filter(x=>!isVideo(x));content.innerHTML=sectionHead(label,items.length)+(items.length?'<div class="masonry">'+items.map(card).join('')+'</div>':'<div class="empty">No work in this section yet.</div>');startVideos()}
