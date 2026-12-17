@@ -17,7 +17,24 @@ function card(x,opts={}){const video=isVideo(x);const media=video?videoMarkup(x)
 function attachVideo(frame){const v=frame.querySelector('video');if(frame.dataset.bound)return;frame.dataset.bound='1';const toggle=()=>{if(!v.src){v.src=v.dataset.src;v.load()}if(v.paused){v.play().then(()=>frame.classList.remove('is-paused')).catch(()=>{});}else{v.pause();frame.classList.add('is-paused')}};frame.addEventListener('click',toggle);frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});v.addEventListener('contextmenu',e=>e.preventDefault());v.addEventListener('dblclick',e=>e.preventDefault())}
 function startVideos(root=content){root.querySelectorAll('.video-frame:not(.brand-video)').forEach(attachVideo);if(videoObserver)videoObserver.disconnect();videoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const v=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>.5){if(!v.src){v.src=v.dataset.src;v.load()}v.play().then(()=>v.closest('.video-frame').classList.remove('is-paused')).catch(()=>v.closest('.video-frame').classList.add('is-paused'))}else if(!v.paused){v.pause();v.closest('.video-frame').classList.add('is-paused')}}),{rootMargin:'120px 0px',threshold:[0,.5]});content.querySelectorAll('.video-frame:not(.brand-video) video').forEach(v=>videoObserver.observe(v))}
 function sectionHead(name,count){return '<div class="section-head"><h2>'+esc(name)+'</h2>'+(count===null?'':'<span>'+String(count).padStart(2,'0')+' works</span>')+'</div>'}
-function renderAll(){let items=data.filter(x=>x.featuredAll).sort((a,b)=>(a.allOrder??999)-(b.allOrder??999));if(!items.length)items=data.filter(x=>has(x,'fashion')||has(x,'brands')).slice(0,24);content.innerHTML=sectionHead('Selected',null)+'<div class="masonry">'+items.map(x=>card(x)).join('')+'</div>';startVideos()}
+function pickShowcase(limit=20){
+const pool=shuffle(data.filter(x=>!isVideo(x)&&(has(x,'fashion')||has(x,'brands')||has(x,'event'))));
+const preferred=data.filter(x=>x.featuredAll&&!isVideo(x));
+const ordered=[...preferred,...pool.filter(x=>!preferred.some(p=>p.path===x.path))];
+const chosen=[],albums=new Set();
+for(const x of ordered){const key=x.album||x.category;if(!albums.has(key)&&chosen.length<limit){chosen.push(x);albums.add(key)}}
+for(const x of ordered){if(chosen.length>=limit)break;if(!chosen.some(y=>y.path===x.path))chosen.push(x)}
+return shuffle(chosen).slice(0,limit)
+}
+function revealCards(root=content){
+const cards=[...root.querySelectorAll('.work-feature-grid .work, .proof-card')];
+if(!cards.length)return;
+const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add('is-visible');setTimeout(()=>entry.target.classList.add('is-settled'),1500);io.unobserve(entry.target)}
+}),{threshold:.12});
+cards.forEach(el=>io.observe(el));
+}
+function renderAll(){const items=pickShowcase(20);content.innerHTML=sectionHead('Selected work',items.length)+'<div class="masonry home-showcase">'+items.map(x=>card(x)).join('')+'</div>';startVideos();revealCards()}
 function renderWork(){
 const selected=data.filter(x=>x.featuredAll&&!isVideo(x)).sort((a,b)=>(a.allOrder??999)-(b.allOrder??999)).slice(0,8);
 const fallback=data.filter(x=>(has(x,'fashion')||has(x,'brands'))&&!isVideo(x)).slice(0,8);
@@ -25,10 +42,10 @@ const images=selected.length?selected:fallback;
 const seen=new Set();
 const motion=data.filter(x=>isVideo(x)&&(has(x,'brands')||has(x,'film'))).filter(x=>{const key=x.album||x.path;if(seen.has(key))return false;seen.add(key);return true}).slice(0,4);
 content.innerHTML=
-'<section class="work-hero"><div class="work-hero-main"><div class="work-kicker">Korlan / Photography &amp; film</div><h1>Visual stories,<br><em>made to move.</em></h1><p>Photography and film for fashion, brands, people and places. A selection of projects, images and moving work.</p><div class="work-hero-actions"><button type="button" data-work-target="brands">Explore projects <span>↗</span></button><button type="button" data-work-target="film">Watch films <span>↗</span></button></div></div><aside class="work-hero-note"><span>Based in Da Nang, Vietnam</span><span>Available worldwide</span><span>Photography / Film / Visual stories</span></aside></section>'+
-'<section class="work-block"><div class="work-block-head"><span>01 / Selected work</span><span>Photography</span></div><div class="masonry work-feature-grid">'+images.map(x=>card(x,{noCaption:true})).join('')+'</div><div class="work-more"><button type="button" data-work-target="brands">View all brand projects <span>↗</span></button></div></section>'+
+'<section class="work-hero"><div class="work-hero-main"><div class="work-kicker">Korlan / Photo, film &amp; visual direction</div><h1>Good work<br><em>speaks for itself.</em></h1><p>Campaigns, portraits, spaces and moving images. Shot, shaped and finished with a clear point of view.</p><div class="work-hero-actions"><button type="button" data-work-target="brands">See the work <span>↗</span></button><button type="button" data-work-target="film">Watch films <span>↗</span></button></div></div><aside class="work-hero-note"><span>Da Nang, Vietnam / Worldwide</span><span>Photography / Film / Visualizer</span><span>Fashion / Brands / Events / Hospitality</span></aside></section>'+
+'<section class="work-block"><div class="work-block-head"><span>01 / Selected work</span><span>20 frames / real projects</span></div><div class="masonry work-feature-grid">'+images.map(x=>card(x)).join('')+'</div><div class="work-more"><button type="button" data-work-target="brands">More projects <span>↗</span></button></div></section>'+
 '<section class="work-block"><div class="work-block-head"><span>02 / Moving image</span><span>Film</span></div><div class="masonry work-motion-grid">'+motion.map(x=>card(x)).join('')+'</div><div class="work-more"><button type="button" data-work-target="film">Explore film work <span>↗</span></button></div></section>'+
-'<section class="work-block"><div class="work-block-head"><span>03 / Fields of work</span><span>Selected disciplines</span></div><div class="work-disciplines"><article><span>01</span><h3>Fashion &amp; editorial</h3><p>Visual direction for collections, campaigns and independent labels.</p></article><article><span>02</span><h3>Brand stories</h3><p>Photography and video for products, spaces and creative businesses.</p></article><article><span>03</span><h3>Events &amp; hospitality</h3><p>People, atmosphere and details from live experiences and places.</p></article><article><span>04</span><h3>Personal work</h3><p>Experiments, portraits and visual stories beyond commercial briefs.</p></article></div></section>'+
+'<section class="work-block"><div class="work-block-head"><span>03 / What we do</span><span>From first idea to final frame</span></div><div class="work-disciplines"><article><span>01</span><h3>Photography</h3><p>Campaigns, portraits, fashion and spaces.</p></article><article><span>02</span><h3>Film &amp; editing</h3><p>Short films and moving images with a strong visual rhythm.</p></article><article><span>03</span><h3>Visual direction</h3><p>References, concepts, storyboards and the look of the final piece.</p></article><article><span>04</span><h3>On-set collaboration</h3><p>Working with brands, teams and people to get the frame right.</p></article></div><div class="visualizer-credit"><span>Visual direction &amp; concept</span><strong>Aizat / Visualizer</strong></div></section>'+
 '<section class="work-contact"><div><span class="work-kicker">Have a project in mind?</span><h2>Let’s make<br><em>something meaningful.</em></h2></div><a href="https://www.instagram.com/kkkorlan/" target="_blank" rel="noopener noreferrer">Get in touch ↗</a></section>';
 content.querySelectorAll('[data-work-target]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.workTarget;activeAlbum=null;render()}));
 startVideos();
