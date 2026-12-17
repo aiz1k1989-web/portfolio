@@ -10,7 +10,7 @@
 <style>
 :root{--paper:#f6f6f2;--ink:#171914;--muted:#777b71;--line:#d9dbd2;--acid:#c8f36b;--pad:clamp(22px,5.2vw,84px);--max:1600px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope, sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}.shell{width:min(var(--max),calc(100% - var(--pad)*2));margin:auto}
-.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10}.logo{font:800 15px 'DM Sans';letter-spacing:-.055em}.logo span{color:#8eb83e}.nav{display:flex;align-items:center;gap:clamp(18px,3vw,44px);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.nav a{transition:opacity .25s}.nav a:hover{opacity:.5}.nav .contact-pill{border:1px solid var(--ink);padding:12px 18px;border-radius:100px}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10}.logo{font:800 15px 'DM Sans';letter-spacing:-.055em}.logo span{color:#8eb83e}.nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.nav a{transition:opacity .25s}.nav a:hover{opacity:.5}.nav .contact-pill{border:1px solid var(--ink);padding:12px 18px;border-radius:100px}
 .hero{position:relative;height:min(78svh,900px);min-height:420px;overflow:hidden;background:#20251e;color:white}.hero-media{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}.hero-film-note{position:absolute;left:var(--pad);right:var(--pad);bottom:22px;display:flex;justify-content:space-between;gap:20px;color:rgba(255,255,255,.8);font-size:9px;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 12px #0008}.eyebrow{font-size:10px;letter-spacing:.17em;text-transform:uppercase}.hero-intro{padding:clamp(60px,8vw,112px) 0 clamp(75px,10vw,130px)}.hero-intro-grid{display:grid;grid-template-columns:1.2fr .55fr;gap:7vw;align-items:end}.hero-intro h1{font-size:clamp(68px,11.7vw,176px);line-height:.8;letter-spacing:-.105em;font-weight:500;margin:24px 0 0;max-width:1000px}.hero-intro h1 span{display:block;font-weight:300;color:#969b8f}.hero-intro-side{padding-bottom:9px}.hero-intro-side p{max-width:390px;font-size:clamp(14px,1.3vw,17px);line-height:1.8;color:var(--muted);margin:0 0 28px}.hero-link{display:inline-flex;align-items:center;gap:28px;border-bottom:1px solid var(--ink);padding:0 0 12px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}.hero-link b{font-size:19px;font-weight:400}
 .section{padding:clamp(86px,11vw,160px) 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:54px}.section-index{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}h2{font-size:clamp(46px,7.4vw,108px);line-height:.9;letter-spacing:-.09em;font-weight:400;margin:18px 0 0}h2 em{font-style:normal;color:#969b8f}.section-intro{max-width:350px;color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 5px}
 .services{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.service{min-height:310px;background:#fff;border:1px solid #e7e8e1;border-radius:4px;padding:25px 24px 27px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .35s}.service:hover{transform:translateY(-9px);background:#eff4e5}.service-no{font-size:10px;color:#858a7f;letter-spacing:.14em}.service-symbol{font-size:42px;line-height:1;font-weight:300;letter-spacing:-.08em}.service h3{font-size:clamp(21px,2.1vw,30px);font-weight:500;letter-spacing:-.06em;margin:0 0 10px}.service p{font-size:12px;line-height:1.75;color:var(--muted);margin:0;max-width:250px}.service-foot{display:flex;justify-content:space-between;align-items:center;margin-top:26px;font-size:9px;letter-spacing:.13em;text-transform:uppercase}.service-foot span:last-child{font-size:18px}
@@ -24,12 +24,40 @@ footer{background:#171b15;color:#8f9989;border-top:1px solid rgba(255,255,255,.1
 @media(max-width:900px){.services{grid-template-columns:repeat(2,1fr)}.service{min-height:260px}.vertical-layout{grid-template-columns:1fr .75fr;gap:35px}.map-art{min-height:350px}.contact-grid{grid-template-columns:1fr .8fr;gap:35px}}
 @media(max-width:620px){.hero{height:62svh;min-height:330px}.hero-intro{padding:58px 0 72px}.hero-intro-grid{grid-template-columns:1fr;gap:25px}.hero-intro h1{font-size:clamp(68px,17vw,112px)}.hero-intro-side p{max-width:440px}.topbar{height:70px}.nav{gap:14px;font-size:8px}.nav a:not(.contact-pill){display:none}.nav .contact-pill{padding:10px 13px}.hero{min-height:calc(92svh - 70px)}.hero h1{font-size:clamp(68px,17vw,112px)}.hero-bottom{display:block}.hero-copy{max-width:390px}.hero-link{margin-top:26px}.section-head{display:block}.section-intro{margin-top:22px}.services{gap:8px}.service{padding:18px 16px;min-height:250px}.service-symbol{font-size:34px}.service h3{font-size:22px}.vertical-layout{grid-template-columns:1fr}.vertical-text>p{font-size:13px}.vertical-frame{width:min(72%,320px);margin-top:15px}.map-art{height:390px;margin-top:35px}.map-label.da-nang{left:43%;top:43%}.map-label.world{right:4%;bottom:7%}.map-label.base{left:4%;bottom:7%}.map-coordinates{top:13px;left:13px;font-size:7px}.map-caption{top:13px;right:13px;font-size:7px}.contact-grid{grid-template-columns:1fr}.contact-section h2{font-size:clamp(62px,15vw,100px)}footer{flex-direction:column;gap:14px}.footer-people{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.ramp{opacity:1;transform:none;filter:none}.map-route{stroke-dashoffset:0;transition:none}}
+
+.people-section{padding:clamp(90px,12vw,165px) 0;background:#e9ece3;overflow:hidden}
+.people-layout{display:grid;grid-template-columns:.8fr 1fr;gap:8vw;align-items:center}
+.people-copy h2{font-size:clamp(58px,8vw,118px);line-height:.84;letter-spacing:-.09em;font-weight:500;margin:28px 0}
+.people-copy h2 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.07em}
+.people-copy p{max-width:410px;color:#697064;font-size:15px;line-height:1.85}
+.people-cta{margin-top:34px;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.portfolio-deck{height:clamp(420px,42vw,570px);position:relative;perspective:1400px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.portfolio-card{position:absolute;width:min(74%,430px);height:78%;border-radius:5px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 30px 80px #17201524;transform-origin:50% 90%;transition:transform 1s cubic-bezier(.16,1,.3,1),box-shadow .5s;will-change:transform}
+.portfolio-card:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffff20,transparent 45%),radial-gradient(circle at 80% 20%,#ffffff24,transparent 35%);pointer-events:none}
+.portfolio-card>*{position:relative}
+.card-back{z-index:1;background:#b5c1a2;color:#1d2418;transform:translate(-10%,2%) rotate(-11deg)}
+.card-mid{z-index:2;background:#27362d;color:#f4f3e9;transform:translate(5%,-1%) rotate(7deg)}
+.card-front{z-index:3;background:#c8f36b;color:#172015;transform:translate(0,0) rotate(-2deg)}
+.portfolio-deck.in .card-back{transform:translate(-25%,-1%) rotate(-15deg)}
+.portfolio-deck.in .card-mid{transform:translate(18%,-2%) rotate(11deg)}
+.portfolio-deck.in .card-front{transform:translate(0,4%) rotate(-2deg)}
+.portfolio-deck:hover .card-back{transform:translate(-40%,-4%) rotate(-20deg) translateY(-8px)}
+.portfolio-deck:hover .card-mid{transform:translate(34%,-7%) rotate(16deg) translateY(-16px)}
+.portfolio-deck:hover .card-front{transform:translate(0,9%) rotate(-1deg) translateY(-24px)}
+.portfolio-card:hover{box-shadow:0 38px 90px #17201540}
+.card-kicker,.card-bottom{font-size:9px;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;gap:16px}
+.card-word{font-size:clamp(36px,5vw,72px);line-height:.82;letter-spacing:-.09em;font-weight:600}
+.card-word i{font-family:Georgia,serif;font-weight:400;letter-spacing:-.06em}
+.card-bottom{align-items:end}
+.deck-hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.14em;white-space:nowrap;color:#72796c}
+@media(max-width:760px){.people-layout{grid-template-columns:1fr;gap:35px}.portfolio-deck{height:430px}.portfolio-card{width:min(72%,350px);height:75%;padding:20px}.portfolio-deck.in .card-back{transform:translate(-16%,-1%) rotate(-11deg)}.portfolio-deck.in .card-mid{transform:translate(12%,-2%) rotate(9deg)}.portfolio-deck:hover .card-back{transform:translate(-22%,-2%) rotate(-14deg)}.portfolio-deck:hover .card-mid{transform:translate(18%,-5%) rotate(12deg)}.card-bottom{font-size:8px}}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
 <div class="shell">
-<header class="topbar"><a class="logo" href="/sun-chasers/">SUN CHASERS<span>.</span></a><nav class="nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#vertical">Social content</a><a href="#location">Location</a><a class="contact-pill" href="#contact">Let's talk ↗</a></nav></header>
+<header class="topbar"><a class="logo" href="/sun-chasers/">SUN CHASERS<span>.</span></a><nav class="nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#vertical">Social content</a><a href="#people">Our work</a><a href="#location">Location</a><a class="contact-pill" href="#contact">Let's talk ↗</a></nav></header>
 </div>
 <main>
 <section class="hero" aria-label="SUN CHASERS campaign film">
@@ -52,9 +80,25 @@ footer{background:#171b15;color:#8f9989;border-top:1px solid rgba(255,255,255,.1
 <div class="vertical-text reveal"><div class="section-index">02 / Social-first video</div><h2>Made for<br><em>the scroll.</em></h2><p>Vertical videos designed for Reels, Stories and Shorts. Give your audience a closer look at your product, your place and the people behind it.</p><p>For selected barter collaborations, we can include two additional vertical edits in the agreed content package.</p><div class="vertical-tags"><span>Instagram Reels</span><span>Stories</span><span>YouTube Shorts</span><span>9:16 format</span></div></div>
 <div class="vertical-frame ramp"><video controls playsinline preload="none"><source src="https://raw.githubusercontent.com/aiz1k1989-web/portfolio/main/sun-chasers/media/sunchasers-reel-2026-12-17-084123.webm?v=20261217b" type="video/webm"></video></div>
 </div></section>
+<section class="people-section" id="people">
+<div class="shell people-layout">
+<div class="people-copy reveal">
+<div class="section-index">03 / The people behind the frame</div>
+<h2>Good eye.<br><em>Good stories.</em></h2>
+<p>We are photographers and filmmakers with different perspectives and one shared instinct: finding the frame that makes people feel something.</p>
+<div class="people-cta">Meet the people. Explore the work.</div>
+</div>
+<div class="portfolio-deck ramp" aria-label="Clickable portfolio cards">
+<a class="portfolio-card card-back" href="https://tanibergen.online/" target="_blank" rel="noopener" aria-label="Explore Aizat's photography and film portfolio"><div class="card-kicker">PHOTOGRAPHY / FILM</div><div class="card-word">AIZAT<br><i>TANIBERGEN</i></div><div class="card-bottom"><span>Visual storyteller</span><span>OPEN PORTFOLIO ↗</span></div></a>
+<a class="portfolio-card card-mid" href="https://yokikori.online/" target="_blank" rel="noopener" aria-label="Explore Korlan's photography and film portfolio"><div class="card-kicker">PHOTOGRAPHY / FILM</div><div class="card-word">KORLAN<br><i>ZHARKIMBAEVA</i></div><div class="card-bottom"><span>Photographer & filmmaker</span><span>OPEN PORTFOLIO ↗</span></div></a>
+<a class="portfolio-card card-front" href="https://yokikori.online/" target="_blank" rel="noopener" aria-label="Open selected creative work by Korlan and Aizat"><div class="card-kicker">SUN CHASERS / SELECTED WORK</div><div class="card-word">Frames<br><i>that stay.</i></div><div class="card-bottom"><span>Two perspectives. One vision.</span><span>EXPLORE ↗</span></div></a>
+<div class="deck-hint">HOVER TO FAN THE STACK · CLICK TO EXPLORE</div>
+</div>
+</div>
+</section>
 <div class="shell">
 <section class="section map-section" id="location">
-<div class="reveal"><div class="section-index">03 / Where we work</div><h2>Based in Asia.<br><em>Open to the world.</em></h2><p class="map-intro">We are currently based in Da Nang, Vietnam, and available for projects across Southeast Asia and worldwide. Tell us where your business is - we can plan the production around your location.</p></div>
+<div class="reveal"><div class="section-index">04 / Where we work</div><h2>Based in Asia.<br><em>Open to the world.</em></h2><p class="map-intro">We are currently based in Da Nang, Vietnam, and available for projects across Southeast Asia and worldwide. Tell us where your business is - we can plan the production around your location.</p></div>
 <div class="map-art ramp">
 <div id="sea-map" role="img" aria-label="Map of Southeast Asia showing Da Nang and regional destinations"></div>
 <div class="map-coordinates">16°03' N / 108°12' E<br>Central Vietnam / SEA</div>
@@ -66,7 +110,7 @@ footer{background:#171b15;color:#8f9989;border-top:1px solid rgba(255,255,255,.1
 </section>
 </div>
 <section class="contact-section" id="contact"><div class="shell contact-grid">
-<div class="reveal"><div class="section-index">04 / Start a project</div><h2>Let's make<br><em>something matter.</em></h2></div>
+<div class="reveal"><div class="section-index">05 / Start a project</div><h2>Let's make<br><em>something matter.</em></h2></div>
 <div class="reveal"><p class="contact-note">Have a launch, a space, a product or a story that deserves better visuals? Tell us what you are working on. We are ready to discuss the idea, timing and the right content package.</p><div class="contact-actions"><a href="https://www.instagram.com/kkkorlan/" target="_blank" rel="noopener">Contact Korlan ↗</a><a href="https://www.instagram.com/isaac_4u/" target="_blank" rel="noopener">Contact Aizat ↗</a></div><div class="availability"><i></i> Available for selected projects worldwide</div></div>
 </div></section>
 <footer><span>SUN CHASERS / Creative production</span><div class="footer-people"><a href="https://yokikori.online/" target="_blank" rel="noopener">Korlan portfolio ↗</a><a href="https://tanibergen.online/" target="_blank" rel="noopener">Aizat portfolio ↗</a></div><span>Da Nang / Worldwide · 2026</span></footer>
